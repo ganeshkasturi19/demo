@@ -1,0 +1,51 @@
+<!-- assessment-history.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment History</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>header { display:flex; justify-content:flex-end; gap:1rem; }</style>
+</head>
+<body>
+<header>
+    <a href="/chat" role="button" class="secondary">Talk to us</a>
+    <a href="/assessments/phq9" role="button" class="secondary">Take PHQ-9</a>
+    <form method="post" action="/logout" style="margin:0">
+        <button type="submit" class="contrast" title="Logout">Logout</button>
+    </form>
+</header>
+<main class="container">
+    <h1>Your Assessment History</h1>
+
+    <div th:if="${assessments.empty}">
+        <p>You haven't taken any assessments yet.</p>
+        <a href="/assessments/phq9" role="button">Take PHQ-9 Assessment</a>
+    </div>
+
+    <div th:unless="${assessments.empty}">
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Score</th>
+                <th>Severity</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="assessment : ${assessments}">
+                <td th:text="${#temporals.format(assessment.createdAt, 'yyyy-MM-dd HH:mm')}">2023-01-01</td>
+                <td th:text="${assessment.type}">PHQ9</td>
+                <td th:text="${assessment.totalScore}">10</td>
+                <td th:text="${assessment.severity}">Moderate</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/chat" role="button" class="secondary">Back to Chat</a>
+</main>
+</body>
+</html>
