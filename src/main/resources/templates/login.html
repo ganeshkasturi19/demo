@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        header { display:flex; justify-content:flex-end; gap:1rem; }
+        .apps { display:flex; gap:1rem; margin-top:1rem; }
+    </style>
+</head>
+<body>
+
+<main class="container">
+    <h1>Welcome back</h1>
+    <p>Before continuing, please sign in.</p>
+
+    <form method="post" action="/login">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <label>Username
+            <input type="text" name="username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Sign in</button>
+        <p th:if="${param.error}">Invalid username or password.</p>
+        <p th:if="${param.logout}">You have been logged out.</p>
+    </form>
+
+
+</main>
+</body>
+</html>

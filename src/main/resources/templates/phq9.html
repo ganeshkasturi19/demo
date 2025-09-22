@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHQ-9</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>header { display:flex; justify-content:flex-end; gap:1rem; }</style>
+</head>
+<body>
+<header>
+    <a href="/chat" role="button" class="secondary">Talk to us</a>
+    <form method="post" action="/logout" style="margin:0">
+        <button type="submit" class="contrast" title="Logout">Logout</button>
+    </form>
+</header>
+<main class="container">
+    <h1>PHQ-9</h1>
+    <p th:text="#{phq9.intro}">Over the last 2 weeks, how often have you been bothered by any of the following problems?</p>
+
+    <form id="phq9Form">
+        <ol>
+            <li th:text="#{phq9.q1}">Little interest or pleasure in doing things</li>
+            <li th:text="#{phq9.q2}">Feeling down, depressed, or hopeless</li>
+            <li th:text="#{phq9.q3}">Trouble falling or staying asleep, or sleeping too much</li>
+            <li th:text="#{phq9.q4}">Feeling tired or having little energy</li>
+            <li th:text="#{phq9.q5}">Poor appetite or overeating</li>
+            <li th:text="#{phq9.q6}">Feeling bad about yourself — or that you are a failure or have let yourself or your family down</li>
+            <li th:text="#{phq9.q7}">Trouble concentrating on things, such as reading the newspaper or watching television</li>
+            <li th:text="#{phq9.q8}">Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual</li>
+            <li th:text="#{phq9.q9}">Thoughts that you would be better off dead or of hurting yourself in some way</li>
+        </ol>
+
+        <fieldset>
+            <legend th:text="#{phq9.scale}">For each question select one:</legend>
+            <div>
+                <label><input type="radio" name="opt" value="0"> <span th:text="#{phq9.opt0}">Not at all (0)</span></label><br>
+                <label><input type="radio" name="opt" value="1"> <span th:text="#{phq9.opt1}">Several days (1)</span></label><br>
+                <label><input type="radio" name="opt" value="2"> <span th:text="#{phq9.opt2}">More than half the days (2)</span></label><br>
+                <label><input type="radio" name="opt" value="3"> <span th:text="#{phq9.opt3}">Nearly every day (3)</span></label>
+            </div>
+        </fieldset>
+
+        <div>
+            <label>Answers (1-9): <input id="answers" required pattern="([0-3])(,([0-3])){8}"></label>
+            <small th:text="#{phq9.hint}">Enter nine numbers 0-3 separated by commas, e.g. 0,1,2,1,0,2,3,1,0</small>
+        </div>
+
+        <button type="submit" th:text="#{phq9.submit}">Submit</button>
+        <a href="/chat" role="button" class="secondary">Back to Chat</a>
+    </form>
+
+    <article id="result" style="display:none"></article>
+</main>
+<script>
+    document.getElementById('phq9Form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const input = document.getElementById('answers').value.trim();
+        const parts = input.split(',').map(x => parseInt(x, 10));
+        if (parts.length !== 9 || parts.some(x => isNaN(x) || x < 0 || x > 3)) {
+            alert('Please provide 9 numbers between 0 and 3 separated by commas.');
+            return;
+        }
+        const payload = { }; // q1..q9
+        parts.forEach((v, i) => payload['q' + (i+1)] = v);
+        const res = await fetch('/api/assessments/phq9', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const body = await res.json();
+        const result = document.getElementById('result');
+        result.style.display = 'block';
+        result.innerText = `Total: ${body.total}, Severity: ${body.severity}`;
+    });
+</script>
+</body>
+</html>

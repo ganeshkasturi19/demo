@@ -1,0 +1,68 @@
+[
+  {
+    "keywords": ["headache", "head", "eye"],
+    "response": "Physical discomfort like headaches or eye pain can be stressful. Try closing your eyes, resting in a quiet place, or applying a cool compress. Breathing exercises might also help reduce tension. Would you like to try one?"
+  },
+  {
+    "keywords": ["tired", "fatigue", "sleep"],
+    "response": "Feeling tired or having trouble sleeping is common. Ensure you're getting enough rest, perhaps try a consistent bedtime routine. Gentle stretching or a short walk might help too. What usually helps you feel more rested?"
+  },
+  {
+    "keywords": ["hemorrhoid", "piles"],
+    "response": "Hemorrhoids can be uncomfortable. Try a high-fiber diet with plenty of fruits, vegetables, and whole grains, stay hydrated, exercise regularly, and avoid prolonged sitting. If symptoms persist, consult a doctor. Taking care of your physical health can also reduce stress."
+  },
+  {
+    "keywords": ["skin"],
+    "subKeywords": ["itchy", "rash", "cancer", "burn", "sun"],
+    "response": "Skin issues like itchiness or rashes can be irritating. Keep the area clean and moisturized, avoid scratching to prevent infection, and consider over-the-counter creams if needed. For sun protection, use sunscreen with SPF 30 or higher, seek shade, and wear protective clothing. If persistent, consult a dermatologist. Taking care of your skin supports your overall comfort."
+  },
+  {
+    "keywords": ["gerd", "heartburn", "acid reflux"],
+    "subKeywords": ["stomach", "burn"],
+    "response": "GERD or heartburn can be managed by eating smaller meals, avoiding lying down right after eating, losing weight if needed, and quitting smoking. Elevating your head while sleeping might help too. If frequent, see a healthcare provider."
+  },
+  {
+    "keywords": ["obese", "overweight", "weight"],
+    "response": "Managing weight is key for health. Focus on healthy eating with balanced nutrients, regular exercise like walking or swimming, and portion control. Small changes add up—consult a doctor or nutritionist for personalized advice."
+  },
+  {
+    "keywords": ["lung"],
+    "subKeywords": ["cancer", "smoke", "cough"],
+    "response": "Lung health is vital. Avoid smoking and exposure to polluted air, exercise regularly, and eat a diet rich in antioxidants. If you have persistent coughing or breathing issues, get checked by a doctor. Breathing exercises can support lung function too."
+  },
+  {
+    "keywords": ["cardiovascular", "heart"],
+    "subKeywords": ["disease", "attack"],
+    "response": "Cardiovascular health can be improved with a heart-healthy diet (low in saturated fats, high in fruits/veggies), regular exercise, weight management, and not smoking. Monitor blood pressure and cholesterol—see a doctor for guidance."
+  },
+  {
+    "keywords": ["diabetes", "blood sugar"],
+    "subKeywords": ["sugar", "high"],
+    "response": "Managing diabetes involves eating nutrient-rich foods, regular physical activity, monitoring blood sugar, and following medical advice. Stay hydrated, manage stress, and consult your healthcare provider for a plan tailored to you."
+  },
+  {
+    "keywords": ["hypertension", "high blood pressure"],
+    "subKeywords": ["pressure", "high"],
+    "response": "High blood pressure can be controlled through a low-sodium diet, regular exercise, maintaining a healthy weight, limiting alcohol, and taking prescribed medications. Regular check-ups are important."
+  },
+  {
+    "keywords": ["cough"],
+    "response": "A persistent cough can be uncomfortable. Stay hydrated, use a humidifier, and consider lozenges or honey for throat soothing. If it lasts more than a week or includes symptoms like fever or shortness of breath, consult a doctor."
+  },
+  {
+    "keywords": ["bad"],
+    "response": "I'm sorry you're feeling bad. It can be tough. Would you like to talk about what's bothering you? Sometimes sharing helps."
+  },
+  {
+    "keywords": ["pain", "hurt", "ache"],
+    "response": "Pain can be challenging. Rest the affected area, apply ice or heat as appropriate, and consider over-the-counter pain relievers if suitable. Gentle stretching or elevation might help too. If pain persists or is severe, consult a healthcare professional."
+  },
+  {
+    "keywords": ["knee"],
+    "response": "Knee issues can affect mobility. Try RICE (Rest, Ice, Compression, Elevation), strengthening exercises for the legs, and maintaining a healthy weight. If pain continues, see a doctor for proper diagnosis."
+  },
+  {
+    "keywords": ["hi", "hello", "hey"],
+    "response": "Hello! How are you feeling today? I'm here to listen and provide support."
+  }
+]

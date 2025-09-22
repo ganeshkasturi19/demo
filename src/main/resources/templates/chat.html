@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Chat</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>header { display:flex; justify-content:flex-end; gap:1rem; }</style>
+</head>
+<body>
+<header>
+    <a href="/assessments/phq9" role="button" class="secondary">PHQ‑9</a>
+    <form method="post" action="/logout" style="margin:0">
+        <button type="submit" class="contrast" title="Logout">Logout</button>
+    </form>
+</header>
+<main class="container">
+    <h1 data-i18n="title">Mental Health Support</h1>
+    <p data-i18n="subtitle">We are here to listen. This chat provides supportive guidance and is not a substitute for professional care. If you're in crisis, contact local emergency services.</p>
+
+    <div>
+        <label for="language">Language</label>
+        <select id="language">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+
+    <article style="height: 300px; overflow-y:auto; border: 1px solid #ccc; padding: 0.5rem;" id="messages"></article>
+
+    <form id="chatForm">
+        <input type="text" id="messageInput" placeholder="Type how you're feeling..." required>
+        <button type="submit">Send</button>
+    </form>
+</main>
+
+<script src="/webjars/sockjs-client/sockjs.min.js"></script>
+<script src="/webjars/stomp-websocket/stomp.min.js"></script>
+<script>
+    let stompClient;
+    let conversationId = null;
+
+    async function startConversation() {
+        const res = await fetch('/api/conversations/start', { method: 'POST' });
+        const body = await res.json();
+        return body.id;
+    }
+
+    function connect() {
+        const socket = new SockJS('/ws-chat');
+        stompClient = Stomp.over(socket);
+        stompClient.connect({}, async function () {
+            if (!conversationId) {
+                conversationId = await startConversation();
+            }
+            stompClient.subscribe('/topic/conversations/' + conversationId, function (msg) {
+                const payload = JSON.parse(msg.body);
+                addMessage(payload.sender, payload.text);
+            });
+        });
+    }
+
+    function addMessage(sender, text) {
+        const messages = document.getElementById('messages');
+        const div = document.createElement('div');
+        div.textContent = sender + ': ' + text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = document.getElementById('messageInput').value;
+        const language = document.getElementById('language').value;
+        if (!stompClient) return;
+        stompClient.send('/app/chat', {}, JSON.stringify({ conversationId: conversationId, text: text, language: language }));
+        if (!conversationId) {
+            addMessage('YOU', text);
+        }
+        document.getElementById('messageInput').value = '';
+    });
+
+    connect();
+</script>
+</body>
+</html>
